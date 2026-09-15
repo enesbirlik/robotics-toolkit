@@ -35,7 +35,7 @@ check_tool_missing() {
 command -v check_urdf >/dev/null 2>&1 || check_tool_missing check_urdf
 
 tmp_urdf=""
-# shellcheck disable=SC2329  # invoked indirectly via `trap ... EXIT` below
+# shellcheck disable=SC2317,SC2329  # invoked indirectly via `trap ... EXIT` below
 cleanup() { [[ -n "$tmp_urdf" && -f "$tmp_urdf" ]] && rm -f "$tmp_urdf"; }
 trap cleanup EXIT
 
