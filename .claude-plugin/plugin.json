@@ -1,0 +1,41 @@
+{
+  "name": "claude-code-robotics",
+  "version": "1.1.0",
+  "description": "Production-grade ROS 2, URDF/Xacro, embedded micro-ROS, and Nav2/MoveIt 2 tooling for Claude Code — with live workspace verification hooks, a curated 20-package ROS 2 ecosystem reference, and a read-only ROS 2/Gazebo introspection MCP server.",
+  "author": {
+    "name": "enesbirlik",
+    "email": "enesbirlikbjk@gmail.com",
+    "url": "https://github.com/enesbirlik"
+  },
+  "homepage": "https://github.com/enesbirlik/claude-code-robotics",
+  "repository": "https://github.com/enesbirlik/claude-code-robotics",
+  "license": "MIT",
+  "keywords": [
+    "ros2",
+    "ros",
+    "robotics",
+    "gazebo",
+    "urdf",
+    "xacro",
+    "moveit2",
+    "nav2",
+    "stm32",
+    "micro-ros",
+    "embedded",
+    "firmware",
+    "c++",
+    "colcon",
+    "rclpy",
+    "rclcpp",
+    "slam",
+    "ros2-control",
+    "lvgl",
+    "mcp",
+    "tf2",
+    "rviz",
+    "rosbag2",
+    "robot-localization",
+    "behaviortree",
+    "ros2-packages"
+  ]
+}

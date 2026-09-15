@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ros2": {
+      "command": "python3",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp-servers/ros2-mcp-server/server.py"
+      ]
+    }
+  }
+}

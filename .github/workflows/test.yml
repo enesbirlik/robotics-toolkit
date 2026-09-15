@@ -1,0 +1,53 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install shellcheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+
+      - name: Validate plugin manifest JSON
+        run: |
+          python3 -m json.tool .claude-plugin/plugin.json > /dev/null
+          python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
+          python3 -m json.tool .mcp.json > /dev/null
+          python3 -m json.tool hooks/hooks.json > /dev/null
+
+      - name: Check SKILL.md frontmatter
+        run: |
+          for f in skills/*/SKILL.md; do
+            echo "Checking $f"
+            head -1 "$f" | grep -q '^---$' || { echo "::error file=$f::missing frontmatter delimiter"; exit 1; }
+            grep -q '^name:' "$f" || { echo "::error file=$f::missing name field"; exit 1; }
+            grep -q '^description:' "$f" || { echo "::error file=$f::missing description field"; exit 1; }
+          done
+
+      - name: Lint hook scripts
+        run: |
+          shellcheck hooks/scripts/*.sh
+          for f in hooks/scripts/*.sh; do
+            bash -n "$f"
+            [ -x "$f" ] || { echo "::error file=$f::script is not executable"; exit 1; }
+          done
+
+      - name: Compile-check the MCP server
+        run: python3 -m py_compile mcp-servers/ros2-mcp-server/server.py
+
+      - name: Install MCP server dependencies
+        run: pip install -r mcp-servers/ros2-mcp-server/requirements.txt
+
+      - name: Smoke-test the MCP server starts and exits cleanly
+        run: timeout 5 python3 mcp-servers/ros2-mcp-server/server.py < /dev/null

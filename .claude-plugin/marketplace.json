@@ -1,0 +1,29 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-code-robotics",
+  "description": "ROS 2, URDF/Xacro, embedded micro-ROS, and Nav2/MoveIt 2 tooling for Claude Code.",
+  "owner": {
+    "name": "enesbirlik",
+    "url": "https://github.com/enesbirlik"
+  },
+  "plugins": [
+    {
+      "name": "claude-code-robotics",
+      "description": "Production-grade ROS 2, URDF/Xacro, embedded micro-ROS, and Nav2/MoveIt 2 tooling for Claude Code — with live workspace verification hooks, a curated 20-package ROS 2 ecosystem reference, and a read-only ROS 2/Gazebo introspection MCP server.",
+      "source": "./",
+      "category": "robotics",
+      "keywords": [
+        "ros2",
+        "robotics",
+        "gazebo",
+        "urdf",
+        "xacro",
+        "moveit2",
+        "nav2",
+        "stm32",
+        "micro-ros",
+        "embedded"
+      ]
+    }
+  ]
+}
