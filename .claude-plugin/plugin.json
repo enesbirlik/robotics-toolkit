@@ -1,7 +1,7 @@
 {
   "name": "claude-code-robotics",
-  "version": "1.1.0",
-  "description": "Production-grade ROS 2, URDF/Xacro, embedded micro-ROS, and Nav2/MoveIt 2 tooling for Claude Code — with live workspace verification hooks, a curated 20-package ROS 2 ecosystem reference, and a read-only ROS 2/Gazebo introspection MCP server.",
+  "version": "1.2.0",
+  "description": "Production-grade ROS 2, URDF/Xacro, ros2_control, embedded micro-ROS, and Nav2/MoveIt 2 tooling for Claude Code — with a safety-review subagent, live workspace verification hooks, a curated 20-package ROS 2 ecosystem reference, an eval suite, and a read-only ROS 2/Gazebo introspection MCP server.",
   "author": {
     "name": "enesbirlik",
     "email": "enesbirlikbjk@gmail.com",

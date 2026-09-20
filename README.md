@@ -1,7 +1,7 @@
 # claude-code-robotics
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Plugin Version](https://img.shields.io/badge/plugin-1.1.0-blue.svg)](CHANGELOG.md)
+[![Plugin Version](https://img.shields.io/badge/plugin-1.2.0-blue.svg)](CHANGELOG.md)
 [![ROS 2](https://img.shields.io/badge/ROS%202-Humble%20%7C%20Jazzy-22314E.svg)](https://docs.ros.org/)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-8A2BE2.svg)](https://docs.claude.com/en/docs/claude-code)
 [![test](https://github.com/enesbirlik/claude-code-robotics/actions/workflows/test.yml/badge.svg)](https://github.com/enesbirlik/claude-code-robotics/actions/workflows/test.yml)
@@ -37,9 +37,11 @@ flowchart TB
     end
 
     subgraph Plugin["claude-code-robotics"]
-        Skills["skills/\nros2-workspace · urdf-xacro-builder\nembedded-ros-bridge · nav2-moveit2-config\nros2-ecosystem-packages"]
+        Skills["skills/\nros2-workspace · urdf-xacro-builder · ros2-control\nembedded-ros-bridge · nav2-moveit2-config\nros2-ecosystem-packages"]
+        Agent["agents/\nrobotics-safety-reviewer"]
         Hooks["hooks/hooks.json\nverify_urdf.sh · colcon_build_check.sh"]
         MCP["mcp-servers/ros2-mcp-server\n(FastMCP, stdio)"]
+        Evals["evals/\nplugin eval suite"]
     end
 
     subgraph System["Local ROS 2 / Robot environment"]
@@ -49,11 +51,13 @@ flowchart TB
     end
 
     Claude -- "loads skill on relevant task" --> Skills
+    Claude -- "delegates review" --> Agent
     Claude -- "writes/edits files" --> Hooks
     Hooks -- "PostToolUse: shells out" --> CLI
     Claude -- "calls introspection tools" --> MCP
     MCP -- "ros2 node/topic (read-only)" --> Graph
     MCP -- "gz topic (read-only)" --> Sim
+    Evals -. "claude plugin eval ." .-> Skills
 ```
 
 ## Features
@@ -64,9 +68,12 @@ flowchart TB
 | `skills/urdf-xacro-builder` | Modular Xacro structure, joint/link kinematics rules, closed-form inertia tensor formulas + macros, Gazebo physics/material tags, pre-flight safety checks. |
 | `skills/embedded-ros-bridge` | micro-ROS client architecture for STM32, `rclc` executor patterns, custom UART transport, CAN bus telemetry bridging, LVGL display integration. |
 | `skills/nav2-moveit2-config` | Nav2 costmap/behavior-tree/lifecycle-manager configuration with cross-file consistency rules, MoveIt 2 SRDF/kinematics/controller-mapping conventions. |
+| `skills/ros2-control` | Hardware abstraction deep dive: writing a `hardware_interface::SystemInterface`, `controller_manager` YAML, standard controllers (`diff_drive_controller`, `joint_trajectory_controller`), real-time and safety rules for `read()`/`write()`. |
 | `skills/ros2-ecosystem-packages` | Curated reference to the 20 most important ROS 2 packages (`ros2_control`, `tf2`, `slam_toolbox`, `robot_localization`, `rosbag2`, `moveit2`, `nav2`, and more) — what each does and when to reach for it instead of writing custom code. |
+| `agents/robotics-safety-reviewer` | A specialized subagent that reviews robotics diffs for physically dangerous or silently-breaking defects: invalid inertia tensors, missing joint limits, QoS mismatches, `ros2_control` real-time violations, missing `cmd_vel` watchdogs, unchecked micro-ROS return codes. |
 | `hooks/hooks.json` | Registers `PostToolUse` hooks so URDF/Xacro edits and new ROS 2 node files are verified automatically as Claude writes them. |
-| `mcp-servers/ros2-mcp-server` | Read-only MCP server: `ros2_node_list`, `ros2_node_info`, `ros2_topic_list`, `ros2_topic_echo`, `gz_topic_list`, `gz_topic_echo`. |
+| `mcp-servers/ros2-mcp-server` | Read-only MCP server: `ros2_node_list`, `ros2_node_info`, `ros2_topic_list`, `ros2_topic_echo`, `ros2_param_list`, `ros2_interface_show`, `gz_topic_list`, `gz_topic_echo`. |
+| `evals/` | A `claude plugin eval` suite proving the skills actually trigger on natural phrasing (and stay quiet on unrelated requests) — run it with `claude plugin eval .` (costs real model-call usage on your account). |
 
 ## Quick start
 
@@ -97,10 +104,11 @@ Or directly from GitHub without adding a marketplace:
 claude plugin add github:enesbirlik/claude-code-robotics
 ```
 
-Once installed, the five skills load automatically whenever a relevant task comes up (creating
-a package, writing a URDF, configuring Nav2, writing STM32 firmware, choosing a ROS 2 package)
-— no manual invocation needed. The hooks and MCP server activate automatically as part of the
-plugin.
+Once installed, the six skills load automatically whenever a relevant task comes up (creating
+a package, writing a URDF, configuring `ros2_control`, configuring Nav2, writing STM32 firmware,
+choosing a ROS 2 package) — no manual invocation needed. The hooks and MCP server activate
+automatically as part of the plugin. To run the `robotics-safety-reviewer` subagent explicitly,
+@-mention it or ask Claude to review robotics changes with it.
 
 ### Prerequisites
 
@@ -126,8 +134,24 @@ node/lifecycle state.
 | `ros2_node_info` | Publishers/subscribers/services/actions for one node. |
 | `ros2_topic_list` | List active topics with message types. |
 | `ros2_topic_echo` | Capture messages from a topic for a bounded 0.5-5s window. |
+| `ros2_param_list` | List the declared parameters of one node. |
+| `ros2_interface_show` | Show the field definition of a message/service/action type. |
 | `gz_topic_list` | List active Gazebo simulation topics. |
 | `gz_topic_echo` | Capture messages from a Gazebo topic for a bounded window. |
+
+## Testing the plugin's own behavior
+
+This plugin ships a `claude plugin eval` suite under `evals/` that checks the skills actually
+trigger on natural phrasing (`inertia-tensor-question` → `urdf-xacro-builder`,
+`hardware-interface-question` → `ros2-control`) and stay quiet on an unrelated request
+(`unrelated-request`). Run it from the plugin root:
+
+```bash
+claude plugin eval .
+```
+
+Each run makes real model calls billed at list price against your account/plan — see
+[Test plugins with evals](https://code.claude.com/docs/en/plugin-evals) before running it.
 
 ## Troubleshooting
 

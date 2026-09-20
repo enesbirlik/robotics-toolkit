@@ -131,6 +131,34 @@ def ros2_topic_echo(topic_name: str, duration_seconds: float = 1.0) -> str:
 
 
 @mcp.tool()
+def ros2_param_list(node_name: str) -> str:
+    """List the declared parameters of one ROS 2 node.
+
+    Args:
+        node_name: Fully-qualified node name as returned by ros2_node_list, e.g. '/talker'.
+    """
+    _require("ros2")
+    _validate_name(node_name, "node")
+    return _run(["ros2", "param", "list", node_name])
+
+
+@mcp.tool()
+def ros2_interface_show(interface_type: str) -> str:
+    """Show the field definition of a ROS 2 message, service, or action type.
+
+    Useful for checking a message's exact fields before writing code that publishes,
+    subscribes to, or parses it, instead of guessing field names.
+
+    Args:
+        interface_type: Fully-qualified interface name, e.g. 'geometry_msgs/msg/Twist',
+            'std_srvs/srv/SetBool', or 'nav2_msgs/action/NavigateToPose'.
+    """
+    _require("ros2")
+    _validate_name(interface_type, "interface type")
+    return _run(["ros2", "interface", "show", interface_type])
+
+
+@mcp.tool()
 def gz_topic_list() -> str:
     """List all active Gazebo (gz-transport) topics in the running simulation."""
     _require("gz")

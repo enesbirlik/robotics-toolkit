@@ -191,8 +191,9 @@ Rules:
 - Set friction (`mu1`/`mu2`) explicitly on any link that touches the ground (wheels, feet) —
   the physics engine default is rarely appropriate for a wheeled or legged robot.
 - Keep the `<ros2_control>` hardware plugin swappable: use `gz_ros2_control/GazeboSimSystem`
-  for simulation and a real hardware plugin (e.g. a custom `SystemInterface`) for the physical
-  robot, selected via a launch argument — never hardcode simulation-only tags in a file also
+  for simulation and a real hardware plugin (e.g. a custom `SystemInterface`, see
+  [[ros2-control]]) for the physical robot, selected via a launch argument — never hardcode
+  simulation-only tags in a file also
   used on hardware.
 - Collision geometry should be simplified primitives or a decimated mesh, never the full-detail
   visual mesh — using the visual mesh as collision geometry is a common cause of extremely slow

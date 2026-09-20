@@ -22,7 +22,7 @@ commands below use the binary APT packages (`ros-<distro>-<package>`, distro = `
 | 4 | `joint_state_publisher` / `_gui` | Publishes/edits `/joint_states` | Visualizing or manually testing a URDF without real hardware. |
 | 5 | `xacro` | Macro-expands `.xacro` into `.urdf` | Any non-trivial robot description — see [[urdf-xacro-builder]]. |
 | 6 | `launch` / `launch_ros` | Declarative multi-node bringup | Starting more than one node together with shared arguments. |
-| 7 | `ros2_control` + `ros2_controllers` | Real-time hardware abstraction + standard controllers | You need a diff-drive, joint-trajectory, or effort controller instead of hand-rolled PID nodes. |
+| 7 | `ros2_control` + `ros2_controllers` | Real-time hardware abstraction + standard controllers | You need a diff-drive, joint-trajectory, or effort controller instead of hand-rolled PID nodes — see [[ros2-control]]. |
 | 8 | `navigation2` (Nav2) | Autonomous mobile robot navigation stack | Path planning, obstacle avoidance, costmaps — see [[nav2-moveit2-config]]. |
 | 9 | `moveit2` | Motion planning for manipulators | Arm/gripper trajectory planning, collision-aware IK — see [[nav2-moveit2-config]]. |
 | 10 | `slam_toolbox` | 2D SLAM (mapping + localization) | Building a map from a lidar with no prior map, online or offline. |
@@ -63,16 +63,6 @@ transform = self._tf_buffer.lookup_transform(
 - A `LookupException`/`ExtrapolationException` almost always means a broken or incomplete TF
   tree (a missing `robot_state_publisher`, a static transform never published) — fix the tree,
   don't catch-and-ignore the exception.
-
-### `ros2_control` — don't write your own hardware loop
-
-Reach for `ros2_control` instead of a hand-rolled node that reads sensors and writes motor
-commands in a `while` loop. It gives you: a real-time-safe controller manager, standard
-controllers (`diff_drive_controller`, `joint_trajectory_controller`, `forward_command_controller`)
-that are already tested against real hardware quirks, and a clean simulation/hardware swap via
-the `<ros2_control>` URDF tag shown in [[urdf-xacro-builder]]. Only write a custom
-`hardware_interface::SystemInterface` plugin for the actual hardware I/O — never reimplement
-the controller logic on top of it.
 
 ### `slam_toolbox` vs `robot_localization` — don't confuse the two
 

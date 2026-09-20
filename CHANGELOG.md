@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-09-20
+
+### Added
+- New skill `ros2-control`: a dedicated deep dive on writing a `hardware_interface::SystemInterface`, `controller_manager` YAML, standard controllers (`diff_drive_controller`, `joint_trajectory_controller`), and the real-time/safety rules for `read()`/`write()`. Cross-referenced from `urdf-xacro-builder`, `nav2-moveit2-config`, and `ros2-ecosystem-packages`, which no longer duplicates this content.
+- New subagent `agents/robotics-safety-reviewer`: reviews robotics diffs (URDF/Xacro, `ros2_control`, rclpy/rclcpp, Nav2/MoveIt 2, micro-ROS firmware) for physically dangerous or silently-breaking defects, ranked by severity.
+- Two new read-only MCP tools: `ros2_param_list` (list a node's declared parameters) and `ros2_interface_show` (show a message/service/action's field definition).
+- `evals/`: a `claude plugin eval` suite with three cases proving `urdf-xacro-builder` and `ros2-control` trigger on natural phrasing, and that no plugin skill fires on an unrelated request.
+- CI: agent frontmatter and eval-suite structure checks.
+
 ## [1.1.0] - 2026-09-15
 
 ### Added

@@ -35,6 +35,31 @@ jobs:
             grep -q '^description:' "$f" || { echo "::error file=$f::missing description field"; exit 1; }
           done
 
+      - name: Check agent frontmatter
+        run: |
+          for f in agents/*.md; do
+            echo "Checking $f"
+            head -1 "$f" | grep -q '^---$' || { echo "::error file=$f::missing frontmatter delimiter"; exit 1; }
+            grep -q '^name:' "$f" || { echo "::error file=$f::missing name field"; exit 1; }
+            grep -q '^description:' "$f" || { echo "::error file=$f::missing description field"; exit 1; }
+          done
+
+      - name: Check eval suite structure
+        run: |
+          for case_dir in evals/*/; do
+            case_name="$(basename "$case_dir")"
+            [ "$case_name" = "results" ] && continue
+            [ "$case_name" = "mocks" ] && continue
+            if [ ! -f "${case_dir}prompt.md" ] && [ ! -f "${case_dir}case.yaml" ]; then
+              echo "::error file=${case_dir}::eval case has neither prompt.md nor case.yaml"
+              exit 1
+            fi
+            for g in "${case_dir}graders/"*.md; do
+              [ -e "$g" ] || continue
+              grep -q '^type:' "$g" || { echo "::error file=$g::grader missing type field"; exit 1; }
+            done
+          done
+
       - name: Lint hook scripts
         run: |
           shellcheck hooks/scripts/*.sh

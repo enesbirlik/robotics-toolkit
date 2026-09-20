@@ -229,8 +229,9 @@ Rules:
   planning failure (safe) rather than the solver returning after an excessively long search
   that stalls a real-time-adjacent planning call.
 - `moveit_controllers.yaml`'s `joints:` list must match, in the URDF's actual joint order, the
-  joints in the SRDF `<group>` chain and the `ros2_control` hardware interface — a mismatched
-  or reordered joint list sends trajectory points to the wrong physical joints.
+  joints in the SRDF `<group>` chain and the `ros2_control` hardware interface (see
+  [[ros2-control]]) — a mismatched or reordered joint list sends trajectory points to the wrong
+  physical joints.
 - Cross-check `joint_limits.yaml` velocity/acceleration overrides against the URDF's `<limit>`
   values on each joint (see the `urdf-xacro-builder` skill): MoveIt should never plan a
   trajectory that violates the URDF's own hard limits — if `joint_limits.yaml` is looser than

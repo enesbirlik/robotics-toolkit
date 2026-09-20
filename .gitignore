@@ -28,3 +28,6 @@ Thumbs.db
 # Local scratch
 *.tmp
 *.log
+
+# claude plugin eval output
+evals/results/
