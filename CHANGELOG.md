@@ -5,6 +5,13 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.1] - 2026-12-12
+
+### Fixed
+- `/robot-status` runs rate checks one at a time and re-measures a topic before reporting a
+  single large gap: parallel `ros2 topic hz` runs produced a false 323 ms gap on a healthy
+  100 Hz `/joint_states` on the test arm.
+
 ## [1.3.0] - 2026-12-12
 
 ### Changed

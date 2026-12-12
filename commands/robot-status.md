@@ -25,6 +25,12 @@ Steps:
    `ros2_tf_lookup`. Otherwise try `base_link` to the last link in the joint list's chain if
    it is obvious, else skip.
 
+Rate measurements: run the `ros2_topic_hz` calls **one at a time, never in parallel**. Several
+CLI subscribers starting at once load the CPU and DDS discovery and produce false gaps (a
+healthy 100 Hz `/joint_states` showed a 323 ms "gap" that way; a clean 20 s capture had none
+over 11 ms). Before reporting a single large max period as a problem, measure that topic once
+more on its own; report it only if it repeats, and say whether it did.
+
 Report format: start with a short **Problems** list (or "No problems found"), then a compact
 table per section. Keep raw tool output out of the reply unless it is needed to explain a
 problem.
