@@ -68,11 +68,29 @@ jobs:
             [ -x "$f" ] || { echo "::error file=$f::script is not executable"; exit 1; }
           done
 
-      - name: Compile-check the MCP server
-        run: python3 -m py_compile mcp-servers/ros2-mcp-server/server.py
+      - name: Compile-check the MCP server and Python hooks
+        run: |
+          python3 -m py_compile mcp-servers/ros2-mcp-server/server.py
+          for f in hooks/scripts/*.py; do
+            python3 -m py_compile "$f"
+            [ -x "$f" ] || { echo "::error file=$f::script is not executable"; exit 1; }
+          done
+
+      - name: Check command frontmatter
+        run: |
+          for f in commands/*.md; do
+            echo "Checking $f"
+            head -1 "$f" | grep -q '^---$' || { echo "::error file=$f::missing frontmatter delimiter"; exit 1; }
+            grep -q '^description:' "$f" || { echo "::error file=$f::missing description field"; exit 1; }
+          done
 
       - name: Install MCP server dependencies
         run: pip install -r mcp-servers/ros2-mcp-server/requirements.txt
 
       - name: Smoke-test the MCP server starts and exits cleanly
         run: timeout 5 python3 mcp-servers/ros2-mcp-server/server.py < /dev/null
+
+      - name: Unit tests (motion guard hook, MCP tool registry)
+        run: |
+          pip install pytest
+          python3 -m pytest -q tests

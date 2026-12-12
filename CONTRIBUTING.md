@@ -1,4 +1,4 @@
-# Contributing to claude-code-robotics
+# Contributing to robotics-toolkit
 
 Thanks for considering a contribution. This plugin is judged on the same bar as the domains it
 covers: robotics and embedded code that is subtly wrong is worse than no code at all, so
@@ -20,8 +20,8 @@ accuracy and safety take priority over breadth.
 ## Development setup
 
 ```bash
-git clone https://github.com/enesbirlik/claude-code-robotics.git
-cd claude-code-robotics
+git clone https://github.com/enesbirlik/robotics-toolkit.git
+cd robotics-toolkit
 claude --plugin-dir .
 ```
 
@@ -36,11 +36,14 @@ Jazzy environment. Everything else (skill content, JSON validity) can be reviewe
    hooks/scripts/*.sh` if you have it installed).
 3. **Compile-check the MCP server**: `python3 -m py_compile
    mcp-servers/ros2-mcp-server/server.py`.
-4. **Load-test the plugin**: `claude --plugin-dir .` and confirm your changed skill/hook/tool
+4. **Run the unit tests and the validator**: `python3 -m pytest -q tests` and
+   `claude plugin validate .`. A new pattern in the motion guard needs a test case on both
+   sides (a command it must catch, a similar read-only command it must let through).
+5. **Load-test the plugin**: `claude --plugin-dir .` and confirm your changed skill/hook/tool
    behaves as expected in a real session.
-5. **Update `CHANGELOG.md`** under a new `[Unreleased]` or version heading, following [Keep a
+6. **Update `CHANGELOG.md`** under a new `[Unreleased]` or version heading, following [Keep a
    Changelog](https://keepachangelog.com/en/1.1.0/).
-6. If your skill content includes a code template, make sure it actually compiles/parses
+7. If your skill content includes a code template, make sure it actually compiles/parses
    against the ROS 2 distro(s) it claims to support — don't submit untested boilerplate.
 
 ## Pull request guidelines

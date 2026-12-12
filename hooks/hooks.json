@@ -6,13 +6,25 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/verify_urdf.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/verify_urdf.sh\"",
             "timeout": 30
           },
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/colcon_build_check.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/colcon_build_check.sh\"",
             "timeout": 200
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/motion_guard.py\"",
+            "timeout": 10
           }
         ]
       }

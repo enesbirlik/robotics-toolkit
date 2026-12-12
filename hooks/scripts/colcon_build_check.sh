@@ -32,7 +32,7 @@ esac
 [[ -f "$file_path" ]] || exit 0
 
 command -v colcon >/dev/null 2>&1 || {
-  echo "claude-code-robotics: 'colcon' not found on PATH — skipping build check. Source your ROS 2 environment to enable this check." >&2
+  echo "robotics-toolkit: 'colcon' not found on PATH — skipping build check. Source your ROS 2 environment to enable this check." >&2
   exit 0
 }
 
@@ -75,7 +75,7 @@ done
 
 [[ -z "$ws_root" ]] && exit 0
 
-echo "claude-code-robotics: running scoped 'colcon build --packages-select $pkg_name' in $ws_root ..." >&2
+echo "robotics-toolkit: running scoped 'colcon build --packages-select $pkg_name' in $ws_root ..." >&2
 
 if ! build_output="$(cd "$ws_root" && timeout 180 colcon build --packages-select "$pkg_name" --event-handlers console_direct+ 2>&1)"; then
   echo "colcon build FAILED for package '$pkg_name' after adding '$file_path':" >&2
@@ -83,5 +83,5 @@ if ! build_output="$(cd "$ws_root" && timeout 180 colcon build --packages-select
   exit 2
 fi
 
-echo "claude-code-robotics: colcon build for package '$pkg_name' succeeded." >&2
+echo "robotics-toolkit: colcon build for package '$pkg_name' succeeded." >&2
 exit 0
