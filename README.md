@@ -1,7 +1,7 @@
 # robotics-toolkit
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Plugin Version](https://img.shields.io/badge/plugin-1.3.0-blue.svg)](CHANGELOG.md)
+[![Plugin Version](https://img.shields.io/badge/plugin-1.3.1-blue.svg)](CHANGELOG.md)
 [![ROS 2](https://img.shields.io/badge/ROS%202-Humble%20%7C%20Jazzy-22314E.svg)](https://docs.ros.org/)
 [![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-8A2BE2.svg)](https://docs.claude.com/en/docs/claude-code)
 [![test](https://github.com/enesbirlik/robotics-toolkit/actions/workflows/test.yml/badge.svg)](https://github.com/enesbirlik/robotics-toolkit/actions/workflows/test.yml)
