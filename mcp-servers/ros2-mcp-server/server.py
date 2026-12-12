@@ -422,9 +422,9 @@ def ros2_bag_info(bag_path: str) -> str:
     Args:
         bag_path: Path to the bag directory (or its .mcap/.db3 file).
     """
-    _require("ros2")
     if not _PATH_RE.match(bag_path) or ".." in bag_path.split("/"):
         raise ValueError(f"Rejected bag path {bag_path!r}: plain path characters only, no '..'.")
+    _require("ros2")
     return _run(["ros2", "bag", "info", os.path.expanduser(bag_path)], timeout=30.0)
 
 
