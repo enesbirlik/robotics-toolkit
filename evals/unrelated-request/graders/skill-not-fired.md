@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"skill"\s*:\s*"claude-code-robotics:'
+input_match: '"skill"\s*:\s*"robotics-toolkit:'
 min: 0
 max: 0
 arm: both

@@ -5,6 +5,41 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-12
+
+### Changed
+- **Renamed to `robotics-toolkit`** (plugin, marketplace and GitHub repository). Claude Code now
+  reserves plugin names starting with `claude-`, and `claude plugin validate` rejected the old
+  name. Reinstall with `/plugin marketplace add enesbirlik/robotics-toolkit` and
+  `/plugin install robotics-toolkit@robotics-toolkit`.
+- Streaming MCP tools (`ros2_topic_echo`, `gz_topic_echo`) stop their child with SIGINT on its
+  process group instead of the `timeout` coreutil's SIGTERM, which discarded block-buffered
+  output from Python CLI verbs.
+- `ros2_topic_echo` returns only the newest `max_messages` (default 3) and truncates long
+  arrays; the default window is now 2 s because DDS discovery alone takes about a second.
+- MCP tools explain how to install a missing `ros2` CLI verb (`ros-<distro>-ros2action`, ...)
+  instead of returning a bare argparse error.
+- Hook commands quote `${CLAUDE_PLUGIN_ROOT}` so paths with spaces work.
+
+### Added
+- **Motion guard** (`hooks/scripts/motion_guard.py`, `PreToolUse` on Bash): Claude asks before
+  running a command that can move hardware (command-topic publishes, action goals, controller
+  switches, runtime gain changes, real-hardware launches, raw serial/CAN writes). Blocks
+  self-matching `pkill -f` patterns. Mode via `ROBOTICS_MOTION_GUARD=ask|deny|off`.
+- New skill `servo-arm-bringup`: bring-up, calibration and tuning of serial-bus servo arms
+  (SO-100/SO-101, Koch, Feetech STS, Dynamixel), from measurements on a real SO-101.
+- New command `/robot-status`: read-only health report of a running robot.
+- 11 new read-only MCP tools: `ros2_control_list_controllers`,
+  `ros2_control_list_hardware_interfaces`, `ros2_control_list_hardware_components`,
+  `ros2_topic_hz`, `ros2_topic_info`, `ros2_service_list`, `ros2_action_list`,
+  `ros2_param_get`, `ros2_tf_lookup`, `ros2_joint_snapshot`, `ros2_bag_info`.
+- `robotics-safety-reviewer` checks servo-arm code (bus read validation, activate-without-snap,
+  register restore, gripper force floors, forced-contact tests).
+- Eval cases `servo-arm-shake` and `servo-gripper-safety`.
+- `tests/`: pytest suite for the motion guard and the MCP server (tool registry, name
+  validation, SIGINT flush), run in CI. CI also checks command frontmatter and Python hooks.
+- Plugin icon.
+
 ## [1.2.0] - 2026-09-20
 
 ### Added

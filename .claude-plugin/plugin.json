@@ -1,14 +1,14 @@
 {
-  "name": "claude-code-robotics",
-  "version": "1.2.0",
-  "description": "Production-grade ROS 2, URDF/Xacro, ros2_control, embedded micro-ROS, and Nav2/MoveIt 2 tooling for Claude Code — with a safety-review subagent, live workspace verification hooks, a curated 20-package ROS 2 ecosystem reference, an eval suite, and a read-only ROS 2/Gazebo introspection MCP server.",
+  "name": "robotics-toolkit",
+  "version": "1.3.0",
+  "description": "ROS 2, URDF/Xacro, ros2_control, servo-arm, embedded micro-ROS, and Nav2/MoveIt 2 tooling for Claude Code — with a motion guard that asks before a command can move a real robot, a safety-review subagent, live verification hooks, a /robot-status health check, an eval suite, and a read-only ROS 2/Gazebo introspection MCP server (ros2_control, TF, rates, joints).",
   "author": {
     "name": "enesbirlik",
     "email": "enesbirlikbjk@gmail.com",
     "url": "https://github.com/enesbirlik"
   },
-  "homepage": "https://github.com/enesbirlik/claude-code-robotics",
-  "repository": "https://github.com/enesbirlik/claude-code-robotics",
+  "homepage": "https://github.com/enesbirlik/robotics-toolkit",
+  "repository": "https://github.com/enesbirlik/robotics-toolkit",
   "license": "MIT",
   "keywords": [
     "ros2",
@@ -36,6 +36,13 @@
     "rosbag2",
     "robot-localization",
     "behaviortree",
-    "ros2-packages"
+    "ros2-packages",
+    "so-101",
+    "lerobot",
+    "servo",
+    "feetech",
+    "dynamixel",
+    "robot-arm",
+    "safety"
   ]
 }

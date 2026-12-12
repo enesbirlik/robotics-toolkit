@@ -28,7 +28,7 @@ esac
 [[ -f "$file_path" ]] || exit 0
 
 check_tool_missing() {
-  echo "claude-code-robotics: '$1' not found on PATH — skipping URDF/Xacro verification. Source your ROS 2 environment (e.g. 'source /opt/ros/<distro>/setup.bash') to enable this check." >&2
+  echo "robotics-toolkit: '$1' not found on PATH — skipping URDF/Xacro verification. Source your ROS 2 environment (e.g. 'source /opt/ros/<distro>/setup.bash') to enable this check." >&2
   exit 0
 }
 
@@ -41,7 +41,7 @@ trap cleanup EXIT
 
 if [[ "$file_path" == *.xacro ]]; then
   command -v xacro >/dev/null 2>&1 || check_tool_missing xacro
-  tmp_urdf="$(mktemp "${TMPDIR:-/tmp}/claude-code-robotics-XXXXXX.urdf")"
+  tmp_urdf="$(mktemp "${TMPDIR:-/tmp}/robotics-toolkit-XXXXXX.urdf")"
   if ! xacro_stderr="$(xacro "$file_path" 2>&1 > "$tmp_urdf")"; then
     echo "URDF/Xacro verification FAILED while expanding '$file_path' with xacro:" >&2
     echo "$xacro_stderr" >&2
@@ -58,5 +58,5 @@ if ! urdf_output="$(check_urdf "$target" 2>&1)"; then
   exit 2
 fi
 
-echo "claude-code-robotics: '$file_path' passed check_urdf verification." >&2
+echo "robotics-toolkit: '$file_path' passed check_urdf verification." >&2
 exit 0
